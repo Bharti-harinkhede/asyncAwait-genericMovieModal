@@ -1,0 +1,164 @@
+
+.loader{
+    position: fixed;
+    top:  0;
+    left: 0;
+    width: 100%;
+    height:  100vh;
+    background: rgba(255 255 255, .7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+:root{
+    --primary-color:hsl(357, 92%, 47%);
+    --primary-hover-color: #c11119 ;
+    --sec-color:#212529;
+    --color-white :#fff;
+}
+body{
+    position: relative;
+    min-height: 100vh;
+    height: auto;
+}
+body::after{
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    filter: blur(3px);
+    background-image: linear-gradient(360deg,
+      rgba(0, 0, 0, 0.85) 3%,
+      rgba(0, 0, 0, 0.8465) 11.8%,
+      rgba(0, 0, 0, 0.8) 17.7%,
+      rgba(0, 0, 0, 0.7944) 23.3%,
+      rgba(0, 0, 0, 0.762) 43.4%,
+      rgba(0, 0, 0, 0.725) 51.5%,
+      rgba(0, 0, 0, 0.6856) 59.8%,
+      rgba(0, 0, 0, 0.6556) 67.6%,
+      rgba(0, 0, 0, 0.6356) 75.3%,
+      rgba(0, 0, 0, 0.6) 83.1%,
+      rgba(0, 0, 0, 0.5) 100%), url(https://assets.nflxext.com/ffe/siteui/vlv3/9c363af5-4750-4f14-87d1-8125f5276db0/web/IN-en-20251027-TRIFECTA-perspective_b68b1528-3a10-4997-9f99-48ccbdb86626_large.jpg);
+}
+
+
+.logo{
+    width: 150px;
+    display: inline-block;
+      color: hsl(357, 92%, 47%)!important;
+}
+
+.logo img{
+    width: 100%;
+}
+
+.nfx-pri-btn{
+    background-color: var(--primary-color) !important;
+    color: var(--color-white);
+}
+.nfx-sec-btn{
+    background-color: var(--sec-color);
+    color: var(--color-white);
+}
+.nfx-pri-btn:is(:hover, :focus, :active){
+    background-color: var(--primary-hovercolor);
+    color: var(--color-white);
+}
+
+.movieCard{
+    background-color:  rgba(0, 0, 0, 0.7);
+}
+.movieCard h2{
+    height: 40px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow:  ellipsis;
+    font-size: 28px;
+}
+.movieCard figure{
+    margin: 0;
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+}
+.movieCard figure img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+figcaption{
+    position: absolute;
+    left: 0;
+    top: 30%;
+    width: 100%;
+    height: 70%;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    transform: translateY(120%);
+    opacity: 0;
+    transition: all .3s ease-in-out;
+    overflow-y: auto ;
+}
+
+.movieCard:is(:hover, :focus, :active) figcaption{
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+.movieModal{
+position: fixed;
+width: 60%;
+top: 5%;
+left: 20%;
+height: auto;
+max-height: 60%;
+display: none;
+}
+
+.backDrop{
+position: fixed;
+width: 100%;
+top: 0;
+left: 0;
+height: 100vh;
+background-color: rgba(0, 0, 0, 0.6);
+display: none;
+}
+.closeModal{
+    cursor: pointer;
+}
+.movieModal.active, .backDrop.active{
+    display: block;
+}
+
+.movieModal.active{
+    animation: slideDown .4s ease-in-out;
+}
+.backDrop.active{
+animation: fadeIn .4s ease-in-out;
+}
+
+@keyframes slideDown{
+    from{
+        transform: translateY(-50px);
+    }
+    to{
+      transform: translateY(0);  
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity: 0;
+    }
+    to{
+       opacity: 1;
+    }
+}
